@@ -1,3 +1,4 @@
+from langchain_ollama import ChatOllama
 import langchain_core
 from dotenv import load_dotenv
 from langchain_google_genai import ChatGoogleGenerativeAI
@@ -30,6 +31,7 @@ Musk's political activities, views, and statements have made him a polarizing fi
         template=summary_template)
 
     llm = ChatGoogleGenerativeAI(temperature=0, model="gemini-2.5-flash")
+    # llm = ChatOllama(model="qwen3:30b", temperature=0)
     chain = summery_prompt_template | llm
     response = chain.invoke({"information": information})
     print(response.content)
